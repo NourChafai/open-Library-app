@@ -1,0 +1,51 @@
+<app-search-bar (search)="onSearch($event)" (reset)="onReset()"></app-search-bar>
+
+<div class="status" *ngIf="loading">Chargement...</div>
+<div class="status error" *ngIf="!loading && errorMsg">{{ errorMsg }}</div>
+
+<div class="grid" *ngIf="!loading && !errorMsg">
+  <a
+    class="book card"
+    *ngFor="let b of booksList; trackBy: trackByKey"
+    [routerLink]="['/book', bookService.extractWorkId(b.key)]"
+  >
+    <button
+      class="fav-btn"
+      [class.active]="b.favorite"
+      [class.pulse]="b.pulse"
+      (click)="toggleFavorite($event, b)"
+      title="Ajouter / retirer des favoris"
+    >
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M12 21s-7-4.35-9-6.35C1 12.5 3 8.75 6 7.25 8 6.25 9.5 7.5 12 9.25 14.5 7.5 16 6.25 18 7.25c3 1.5 5 5.25 3 7.4C19 16.65 12 21 12 21z" 
+          [attr.fill]="b.favorite ? '#e11d48' : 'none'" stroke="#e11d48" stroke-width="1.2"/>
+      </svg>
+    </button>
+
+    <img
+      class="cover"
+      [src]="bookService.coverUrlFromCoverId(b.cover_id)"
+      alt="cover"
+      loading="lazy"
+    />
+    <div class="meta">
+      <div class="title">{{ b.title }}</div>
+      <div class="sub">
+        <span *ngIf="b.first_publish_year">📅 {{ b.first_publish_year }}</span>
+        <span *ngIf="b.edition_count">• Éditions: {{ b.edition_count }}</span>
+      </div>
+    </div>
+  </a>
+</div>
+
+<div class="load-more" *ngIf="!isSearchMode && !loading && hasMore">
+  <button class="btn" (click)="loadMore()" [attr.aria-busy]="loading" aria-label="Charger plus">
+    <span class="label">Charger plus</span>
+    <span class="arrow" aria-hidden="true">➜</span>
+  </button>
+</div>
+
+<div class="status" *ngIf="!loading && !errorMsg && booksList.length === 0">
+  Aucun résultat.
+</div>
+

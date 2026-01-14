@@ -1,0 +1,27 @@
+<div class="page">
+  <div class="header">
+    <button class="back" routerLink="/themes">← Thèmes</button>
+    <h2><span class="theme-icon">{{ themeIcon }}</span> Thème: {{ themeLabel }}</h2>
+    <button class="home" routerLink="/">Accueil</button>
+  </div>
+
+  <app-search-bar (search)="onSearch($event)" (reset)="onReset()"></app-search-bar>
+
+  <div class="status" *ngIf="loading">Chargement…</div>
+  <div class="status error" *ngIf="!loading && errorMsg">{{ errorMsg }}</div>
+
+  <div class="grid" *ngIf="!loading && !errorMsg">
+    <a class="book card" *ngFor="let b of books" [routerLink]="['/book', bookService.extractWorkId(b.key)]" >
+      <button class="fav-btn" [class.active]="b.favorite" [class.pulse]="b.pulse" (click)="toggleFavorite($event, b)">
+        <svg width="20" height="20" viewBox="0 0 24 24"><path d="M12 21s-7-4.35-9-6.35C1 12.5 3 8.75 6 7.25 8 6.25 9.5 7.5 12 9.25 14.5 7.5 16 6.25 18 7.25c3 1.5 5 5.25 3 7.4C19 16.65 12 21 12 21z" stroke="#e11d48" stroke-width="1" [attr.fill]="b.favorite ? '#e11d48' : 'none'"></path></svg>
+      </button>
+      <img class="cover" [src]="bookService.coverUrlFromCoverId(b.cover_id)" alt="cover" />
+      <div class="meta">
+        <div class="title">{{ b.title }}</div>
+        <div class="sub">
+          <span *ngIf="b.first_publish_year">📅 {{ b.first_publish_year }}</span>
+        </div>
+      </div>
+    </a>
+  </div>
+</div>

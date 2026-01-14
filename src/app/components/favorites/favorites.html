@@ -1,0 +1,25 @@
+<div class="page">
+  <div class="header">
+    <button class="back" (click)="goBack()">← Retour</button>
+    <h2>Vos favoris</h2>
+    <button class="home" (click)="goHome()">Accueil</button>
+  </div>
+
+  <div class="empty" *ngIf="favorites.length === 0">
+    <p>Votre liste de favoris est vide. Ajoutez des livres depuis la liste principale.</p>
+  </div>
+
+  <div class="grid" *ngIf="favorites.length > 0">
+    <div class="fav card" *ngFor="let b of favorites">
+      <img class="cover" [src]="bookService.coverUrlFromCoverId(b.cover_id)" alt="cover" />
+      <div class="meta">
+        <div class="title">{{ b.title }}</div>
+        <div class="sub">{{ b.first_publish_year }}</div>
+        <div class="actions">
+          <a class="btn" [routerLink]="['/book', bookService.extractWorkId(b.key)]">Détails</a>
+          <button class="btn muted" (click)="remove(bookService.extractWorkId(b.key))">Supprimer</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

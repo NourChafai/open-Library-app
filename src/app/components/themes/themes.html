@@ -1,0 +1,17 @@
+<div class="page">
+  <h2>Explore by themes</h2>
+  <p class="lead">Choose a theme to discover related books.</p>
+  <div class="actions">
+    <a class="btn" routerLink="/">← Accueil</a>
+  </div>
+
+  <div class="grid">
+    <a class="theme card" *ngFor="let t of themes" [routerLink]="['/themes', t.key]">
+      <div class="thumb">{{ t.icon }}</div>
+      <div class="meta">
+        <div class="label">{{ t.label }}</div>
+        <div class="desc">{{ t.desc }}</div>
+      </div>
+    </a>
+  </div>
+</div>

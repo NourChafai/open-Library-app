@@ -1,0 +1,19 @@
+<div class="card search">
+  <div class="row">
+    <div class="field">
+      <label>Titre</label>
+      <input [(ngModel)]="title" placeholder="Ex: clean code, algorithms..." />
+    </div>
+
+    <div class="field">
+      <label>Année (1ère édition)</label>
+      <input type="number" [(ngModel)]="year" placeholder="Ex: 2008" />
+    </div>
+
+    <div class="actions">
+      <button (click)="onSearch()">Rechercher</button>
+      <button class="ghost" (click)="onReset()">Réinitialiser</button>
+    </div>
+  </div>
+</div>
+

@@ -1,0 +1,104 @@
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: linear-gradient(135deg,#f7efe0 0%, #f1dac1 100%);
+  color: #3b2f2a;
+  padding: 20px 48px; /* a bit wider */
+  box-shadow: 0 8px 30px rgba(44, 33, 27, 0.08);
+  border-bottom: 1px solid rgba(124,45,18,0.06);
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  justify-content: space-between; /* titles left, actions right */
+}
+.left { display:flex; align-items:center; gap:12px; }
+.site-logo {
+  display: inline-grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  background: #fff7ef; /* warmer background */
+  border-radius: 10px;
+  box-shadow: 0 6px 18px rgba(124,45,18,0.06);
+  border: 1px solid rgba(180,83,9,0.06);
+  transition: transform 260ms ease, box-shadow 260ms ease; /* animation */
+}
+.site-logo:hover { transform: translateY(-3px) scale(1.03); box-shadow: 0 12px 28px rgba(124,45,18,0.12); }
+.titles { display:flex; flex-direction:column; align-items:flex-start; }
+h1 {
+  font-size: 22px;
+  margin: 0;
+  font-weight: 900;
+  color: #3b2f2a;
+}
+.tag { font-size: 12px; opacity:0.95; color:#7a4b39; margin-top:6px; }
+
+.actions { display:flex; align-items:center; gap:12px; margin-left:12px; }
+.fav-link {
+  position: relative; /* enable absolute badge positioning */
+  display:inline-grid; place-items:center;
+  width:40px; height:40px; border-radius:999px;
+  background: #b45309; color: #fff; text-decoration:none;
+  box-shadow: 0 6px 18px rgba(180,83,9,0.12);
+}
+.explore { display:inline-block; border-radius:8px; padding:8px 14px; background: #fff; border: 1px solid rgba(124,45,18,0.06); color:#7a4b39; text-decoration:none; font-weight:700; box-shadow:0 6px 18px rgba(0,0,0,0.04); line-height:1; height:40px; display:flex; align-items:center; }
+.explore:hover{ transform:translateY(-2px); }
+
+/* Match the objectif button to explorer */
+.goal-btn { padding:8px 14px; border-radius:8px; border: 1px solid rgba(124,45,18,0.06); background:#fff; color:#7a4b39; font-weight:700; height:40px; display:flex; align-items:center; cursor:pointer; gap:8px; }
+.goal-btn .goal-icon { font-size:16px; line-height:1; display:inline-flex; align-items:center; }
+.goal-btn .goal-label { display:inline-flex; align-items:center; }
+.fav-link svg path { stroke: #fff; fill: none; }
+.fav-link .badge {
+  position:absolute;
+  top: -6px; /* closer to the icon */
+  right: -6px;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 6px;
+  display: inline-grid;
+  place-items: center;
+  background: #e11d48; /* more visible red */
+  color: #fff;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 800;
+  border: 2px solid #fff; /* white border to pop on colored bg */
+  box-shadow: 0 8px 18px rgba(0,0,0,0.12);
+  z-index: 3;
+  transform-origin: center;
+}
+
+/* pop animation when count changes */
+@keyframes pop { 0% { transform: scale(1); } 40% { transform: scale(1.16); } 100% { transform: scale(1); } }
+.fav-link .badge.pop { animation: pop 340ms cubic-bezier(.2,.9,.2,1); }
+
+
+.logo svg { transform: translateY(-1px); }
+.logo svg path, .logo svg rect { stroke: #b45309; }
+.logo svg rect { fill: #fff6ee; }
+
+.goal-btn {
+  margin-left: 8px;
+  padding: 8px 14px;
+  border-radius: 8px;
+  border: 1px solid rgba(124,45,18,0.06);
+  background: #fff;
+  color: #7a4b39;
+  font-weight:700;
+  height: 40px;
+  display:flex;
+  align-items:center;
+  cursor: pointer;
+  gap:8px;
+}
+.goal-panel {
+  position: absolute;
+  right: 48px;
+  top: 64px;
+  z-index: 40;
+}
+

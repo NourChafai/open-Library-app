@@ -1,0 +1,39 @@
+<header class="topbar">
+  <div class="brand">
+    <div class="left">
+      <span class="site-logo" aria-hidden="true">
+        <!-- site icon returned to the left of the title -->
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="0" y="0" width="24" height="24" rx="5" fill="#fff6ee" />
+          <path d="M6 6.5A2.5 2.5 0 0 1 8.5 4H17" stroke="#7c2d12" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M6 17.5A2.5 2.5 0 0 0 8.5 20H18" stroke="#7c2d12" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </span>
+
+      <div class="titles">
+        <h1>Open Library</h1>
+        <div class="tag">Discover cozy reads</div>
+      </div>
+    </div>
+
+    <nav class="actions">
+      <a class="fav-link" routerLink="/favorites" title="Voir favoris" aria-label="Favoris">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M12 21s-7-4.35-9-6.35C1 12.5 3 8.75 6 7.25 8 6.25 9.5 7.5 12 9.25 14.5 7.5 16 6.25 18 7.25c3 1.5 5 5.25 3 7.4C19 16.65 12 21 12 21z" stroke="#fff" stroke-width="1.1"/>
+        </svg>
+        <span class="badge" *ngIf="favoritesCount > 0" [class.pop]="badgePulse">{{ favoritesCount }}</span>
+      </a>
+
+      <a class="explore" routerLink="/themes" title="Explorer par thèmes">Explorer</a>
+      <button class="goal-btn" (click)="showGoal = !showGoal" title="Objectif de lecture">
+        <span class="goal-icon" aria-hidden="true">🎯</span>
+        <span class="goal-label">Objectif</span>
+      </button>
+    </nav>
+
+    <div class="goal-panel" *ngIf="showGoal">
+      <app-reading-goal></app-reading-goal>
+    </div>
+  </div>
+</header> 
+

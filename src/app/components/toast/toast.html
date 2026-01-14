@@ -1,0 +1,5 @@
+<div class="toasts">
+  <div class="toast" *ngFor="let m of messages" (click)="dismiss(m.id)">
+    {{ m.text }}
+  </div>
+</div>

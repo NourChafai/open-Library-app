@@ -1,0 +1,41 @@
+<div class="goal">
+  <h3>Objectif de lecture</h3>
+
+  <div class="controls">
+    <label>
+      <input type="radio" name="period" [(ngModel)]="period" value="weekly" /> Hebdo
+    </label>
+    <label>
+      <input type="radio" name="period" [(ngModel)]="period" value="monthly" /> Mensuel
+    </label>
+    <label>
+      <input type="radio" name="period" [(ngModel)]="period" value="yearly" /> Annuel
+    </label>
+
+    <div class="target">
+      <label>Objectif (livres)</label>
+      <input type="number" [(ngModel)]="target" min="1" />
+      <button class="save" (click)="save()">Enregistrer</button>
+      <button class="reset" (click)="confirmReset()">Réinitialiser</button>
+    </div>
+  </div>
+
+  <div class="progress">
+    <div class="bar">
+      <div class="fill" [style.width.%]="percent"></div>
+    </div>
+    <div class="meta">{{ finishedCount }} / {{ target }} livres — {{ percent }}%</div>
+  </div>
+
+  <div class="list">
+    <h4>Livres terminés (période)</h4>
+    <ul>
+      <li *ngFor="let e of entries">
+        <span class="title">{{ e.title }}</span>
+        <span class="date">{{ e.finishedAt | date:'shortDate' }}</span>
+      </li>
+    </ul>
+  </div>
+
+  <app-confirm-modal *ngIf="showConfirm" title="Réinitialiser l'objectif" message="Voulez-vous vraiment réinitialiser votre objectif ?" (confirm)="reset(); showConfirm=false" (cancel)="showConfirm=false"></app-confirm-modal>
+</div>

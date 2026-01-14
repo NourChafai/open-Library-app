@@ -1,0 +1,40 @@
+<div class="status" *ngIf="loading">Chargement...</div>
+<div class="status error" *ngIf="!loading && errorMsg">{{ errorMsg }}</div>
+
+<div class="card details" *ngIf="!loading && !errorMsg && book">
+  <div class="top">
+    <img class="cover" [src]="coverUrl" alt="cover" />
+    <div class="info">
+      <div class="title-row">
+        <h2>{{ book.title }}</h2>
+        <button class="fav-detail" (click)="toggleFavorite()" [class.active]="isFavorite" [class.pulse]="detailPulse" title="Ajouter / retirer des favoris">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 21s-7-4.35-9-6.35C1 12.5 3 8.75 6 7.25 8 6.25 9.5 7.5 12 9.25 14.5 7.5 16 6.25 18 7.25c3 1.5 5 5.25 3 7.4C19 16.65 12 21 12 21z" 
+              [attr.fill]="isFavorite ? '#e11d48' : 'none'" stroke="#e11d48" stroke-width="1.2"/>
+          </svg>
+        </button>
+      </div>
+
+      <p class="subtitle" *ngIf="book.subtitle">{{ book.subtitle }}</p>
+
+      <div class="chips">
+        <span class="chip" *ngIf="book.first_publish_date">
+          📅 {{ book.first_publish_date }}
+        </span>
+      </div>
+    </div>
+  </div>
+
+  <div class="desc">
+    <h3>Description</h3>
+    <p>{{ getDescription() }}</p>
+  </div>
+
+  <div class="detail-actions">
+    <button class="mark-read" (click)="markAsRead()">Marquer comme lu</button>
+    <button class="back" (click)="goBack()">← Retour à la liste</button>
+  </div>
+
+  <app-congrats *ngIf="showCongrats" [message]="congratsMessage" (close)="showCongrats=false"></app-congrats>
+</div>
+
